@@ -1,0 +1,35 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	problem_analyzer(problem_analyzer)
+	implementation_planner(implementation_planner)
+	documentation_search(documentation_search)
+	code_generator(code_generator)
+	python_executor(python_executor)
+	code_reviewer(code_reviewer)
+	answer_generator(answer_generator)
+	failure_handler(failure_handler)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> problem_analyzer;
+	code_generator --> python_executor;
+	code_reviewer -.-> answer_generator;
+	code_reviewer -.-> code_generator;
+	code_reviewer -.-> failure_handler;
+	code_reviewer -.-> implementation_planner;
+	code_reviewer -.-> problem_analyzer;
+	documentation_search --> code_generator;
+	implementation_planner -.-> code_generator;
+	implementation_planner -.-> documentation_search;
+	implementation_planner -.-> failure_handler;
+	problem_analyzer -.-> failure_handler;
+	problem_analyzer -.-> implementation_planner;
+	python_executor --> code_reviewer;
+	answer_generator --> __end__;
+	failure_handler --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
